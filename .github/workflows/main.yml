@@ -20,17 +20,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
-
-      - name: Extract Project
-        run: |
-          unzip -q BirbalHeadshotPanel_Android_Project.zip -d project
-
       - name: Build APK
-        run: gradle -p project assembleDebug
+        run: |
+          ZIP_FILE=$(find . -maxdepth 1 -name "*.zip" | head -n 1)
+          unzip -q "$ZIP_FILE" -d project
+          gradle -p project assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
